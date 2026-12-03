@@ -1,0 +1,34 @@
+== cell 1: Setup: pinned installs, imports, seeds, Blob World generators, AE class
+numpy 2.3.3 | torch 2.13.0+cpu | torchvision 0.28.0+cpu
+
+== cell 2: Static vs Blob World: two kinds of point in the same 784-D space
+ambient dimension D = 784; Blob World knobs = 2 (blob centre x, y)
+static image -> nearest blob image :  15.62 (min 14.92)
+blob image   -> nearest other blob :   0.18 (max 0.56)
+
+== cell 3: Ambient distance saturates: pixel distance vs blob separation
+delta =  1: measured  1.523 | formula  1.523
+delta =  4: measured 15.887 | formula 15.887
+delta =  8: measured 24.672 | formula 24.672
+delta = 16: measured 25.132 | formula 25.133
+limit 2*pi*s^2 = 25.133 | max |measured - formula| = 4.7e-04
+
+== cell 4: TwoNN counts the knobs: intrinsic dimension of Blob World, Sized Blob and MNIST
+Blob World   D = 784  N =  5000  TwoNN k = 2.01
+Sized Blob   D = 784  N =  5000  TwoNN k = 2.99
+MNIST (10k)  D = 784  N = 10000  TwoNN k = 13.35
+
+== cell 5: PCA, the linear chart: how many flat directions does curved data need?
+Blob World (k = 2) components for 90 / 95 / 99% variance:  23 /  31 /  49
+MNIST              components for 90 / 95 / 99% variance:  85 / 150 / 326
+PCA-2 squared error 45534.5 = sum of discarded sigma_i^2 45534.5
+
+== cell 6: The AE recovers the chart: AE(d=2) on Blob World vs PCA-2
+AE(d=2) reconstruction MSE: 0.00039
+AE z   -> true (x, y):  linear R^2 = 0.925 | 10-NN R^2 = 1.000
+PCA-2  -> true (x, y):  linear R^2 = 0.758 | 10-NN R^2 = 0.921
+
+== cell 7: The circle must tear: Clock Hand with AE(d=1), AE(d=2) and PCA-2
+AE(d=1)  max speed =   65.1 x median, between angles 273.8 and 274.0 deg | recon MSE 0.00593
+AE(d=2)  max speed =    1.7 x median, between angles 147.2 and 147.3 deg | recon MSE 0.00031
+PCA-2    max speed =    1.6 x median, between angles  26.2 and  27.2 deg

@@ -1,0 +1,15 @@
+numpy 2.3.3 | torch 2.13.0+cpu | torchvision 0.28.0+cpu
+MNIST subset: (10000, 784), pixels in [0, 1]
+judge: 92.8% held-out accuracy | Part 4 helpers ready: pullback_metric, geodesic, path_length, tissot
+SLERP frames peak: [0.21 0.21 0.24 0.29 0.36 0.42 0.48 0.5  0.46] d2 [8.42 8.54 7.62 6.49 5.43 4.59 4.01 3.88 4.73]
+pos [[11.4, 6.3], [14.5, 6.4], [18.8, 6.5], [22.0, 6.5], [23.4, 6.3], [23.7, 6.1], [23.8, 6.0], [23.7, 6.1], [21.5, 7.3]]
+300 prior endpoints: peak median 0.658 d2 median 1.108 d2 of za[0], zb[0]: [8.42  4.726]
+endpoint positions [11.41  6.31] [21.46  7.31]
+prior LERP L 1.85 spd 1.11 steps 0.03-1.23 maxd2 8.69 minpeak 0.19
+prior SLERP L 2.01 spd 0.87 steps 0.01-0.92 maxd2 8.73 minpeak 0.21
+prior geo L 1.58 spd 0.93 steps 0.01-1.02 maxd2 8.84 minpeak 0.18
+encoded LERP L 7.47 spd 1.40 steps 0.03-1.64 maxd2 7.29 minpeak 0.25
+encoded SLERP L 8.76 spd 1.44 steps 0.06-2.40 maxd2 6.99 minpeak 0.31
+encoded geo L 6.43 spd 2.00 steps 0.00-2.09 maxd2 8.49 minpeak 0.17
+holey: code spacing 0.188 line nearest-code distance / spacing: [3.3 2.9 1.6 1.3 3.4 5.5 5.  2.2 0.3 6.2 5.6 8.  7.7 2.8 0.4 1.6 1.6]
+code extent [35.86 59.7 ]

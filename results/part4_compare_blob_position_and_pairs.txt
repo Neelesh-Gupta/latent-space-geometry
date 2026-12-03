@@ -1,0 +1,12 @@
+numpy 2.3.3 | torch 2.13.0+cpu | torchvision 0.28.0+cpu
+MNIST subset: (10000, 784), pixels in [0, 1]
+judge: 92.8% held-out accuracy | Part 4 helpers ready: pullback_metric, geodesic, path_length, tissot
+COM verbatim: [[7.6, 7.43], [20.45, 20.45], [13.98, 13.98], [6.98, 18.7]]
+thresholded : [[5.99, 5.87], [22.09, 21.96], [14.01, 14.04], [5.1, 20.11]]
+background |x| mean 0.016713161
+(6, 6) (22, 22) latent bend 0.159 | LERP stray 0.98 px, spd 0.78 | geo stray 0.11, spd 0.04 | L 26.42 vs 26.38 true 28.36
+(5, 10) (23, 18) latent bend 0.138 | LERP stray 0.25 px, spd 0.68 | geo stray 0.25, spd 0.04 | L 23.40 vs 23.43 true 24.69
+(6, 20) (22, 9) latent bend 0.146 | LERP stray 0.46 px, spd 0.63 | geo stray 0.27, spd 0.04 | L 22.61 vs 22.54 true 24.33
+(5, 14) (23, 14) latent bend 0.126 | LERP stray 0.12 px, spd 0.63 | geo stray 0.21, spd 0.04 | L 21.44 vs 21.44 true 22.56
+(8, 5) (20, 23) latent bend 0.160 | LERP stray 0.70 px, spd 0.73 | geo stray 0.14, spd 0.03 | L 25.36 vs 25.32 true 27.11
+(5, 6) (23, 12) latent bend 0.245 | LERP stray 2.63 px, spd 0.41 | geo stray 0.55, spd 0.04 | L 24.10 vs 22.60 true 23.78

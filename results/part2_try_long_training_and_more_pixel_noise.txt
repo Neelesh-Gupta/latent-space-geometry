@@ -1,0 +1,24 @@
+numpy 2.3.3 | torch 2.13.0+cpu | torchvision 0.28.0+cpu
+MNIST subset: (10000, 784), pixels in [0, 1]
+AE(d=2) on MNIST: recon MSE 0.0376 | code cloud RMS radius 7.67
+hole threshold tau = 0.114 RMS radii (99% of codes have a neighbour closer than this)
+latent bounding box farther than tau from every code: 69%
+random walks between different digits that cross a gap wider than tau: 4% of 500
+walk 1: digit 0 -> digit 7 | frames past tau 0/10 | widest gap 0.5 tau
+walk 2: digit 2 -> digit 7 | frames past tau 6/10 | widest gap 1.6 tau
+[void] random cross-class pairs: max gap/tau median 0.32; frac > 1: 4%; frac > 3: 0%; max 2.0
+[KL only] (107s)
+  ep20: spread 1.182 mean|mu| 1.015 prior-decode dist-to-data median 4.55 cycle-err median 0.068
+  ep60: spread 1.125 mean|mu| 1.004 prior-decode dist-to-data median 4.38 cycle-err median 0.063
+  ep100: spread 1.111 mean|mu| 0.998 prior-decode dist-to-data median 4.32 cycle-err median 0.066
+  ep150: spread 1.061 mean|mu| 0.956 prior-decode dist-to-data median 4.23 cycle-err median 0.082
+  ep200: spread 1.038 mean|mu| 0.941 prior-decode dist-to-data median 4.26 cycle-err median 0.062
+[VAE] (110s)
+  ep20: spread 1.790 mean|mu| 1.561 prior-decode dist-to-data median 4.71 cycle-err median 0.102
+  ep60: spread 1.818 mean|mu| 1.606 prior-decode dist-to-data median 4.58 cycle-err median 0.066
+  ep100: spread 1.778 mean|mu| 1.588 prior-decode dist-to-data median 4.54 cycle-err median 0.061
+  ep150: spread 1.769 mean|mu| 1.590 prior-decode dist-to-data median 4.46 cycle-err median 0.069
+  ep200: spread 1.773 mean|mu| 1.602 prior-decode dist-to-data median 4.43 cycle-err median 0.085
+[ref] real digit -> nearest other real digit: median 4.62
+[dial] sigma_x 0.6: KL 4.77 nats, recon MSE 0.0412, mean sigma 0.110, spread 1.568
+[dial] sigma_x 1.0: KL 3.22 nats, recon MSE 0.0433, mean sigma 0.213, spread 1.419

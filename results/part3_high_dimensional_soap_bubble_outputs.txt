@@ -1,0 +1,71 @@
+== cell 1: Setup: Part 2's setup and digit judge verbatim, plus lerp, slerp and active units
+numpy 2.3.3 | torch 2.13.0+cpu | torchvision 0.28.0+cpu
+MNIST subset: (10000, 784), pixels in [0, 1]
+judge: 92.8% held-out accuracy, mean confidence on real digits 0.910
+
+== cell 2: The quiz and the soap bubble
+d = 512: 0 of 100,000 samples lie within distance 10 of the origin, the density's peak
+||z||: mean 22.61 vs sqrt(d) = 22.63 | std 0.708 vs 1/sqrt(2) = 0.707 | smallest of 100,000: 19.55
+  d =   1: mean ||z||   0.81 (sqrt(d) =   1.00), std 0.600
+  d =   2: mean ||z||   1.25 (sqrt(d) =   1.41), std 0.655
+  d =  10: mean ||z||   3.09 (sqrt(d) =   3.16), std 0.696
+  d = 100: mean ||z||   9.98 (sqrt(d) =  10.00), std 0.705
+  d = 512: mean ||z||  22.62 (sqrt(d) =  22.63), std 0.704
+mass peak for d =   2: r = 0.999 vs sqrt(d - 1) = 1.000
+mass peak for d =  10: r = 3.001 vs sqrt(d - 1) = 3.000
+mass peak for d = 100: r = 9.951 vs sqrt(d - 1) = 9.950
+
+== cell 3: Perpendicular seeds and the LERP sag
+d =   2: cos(angle) std 0.7065 vs 1/sqrt(d) = 0.7071 | angles within 90 +- 10 deg: 11.2%
+d =  10: cos(angle) std 0.3180 vs 1/sqrt(d) = 0.3162 | angles within 90 +- 10 deg: 38.7%
+d = 100: cos(angle) std 0.0996 vs 1/sqrt(d) = 0.1000 | angles within 90 +- 10 deg: 92.0%
+d = 512: cos(angle) std 0.0444 vs 1/sqrt(d) = 0.0442 | angles within 90 +- 10 deg: 100.0%
+LERP midpoint, 10,000 pairs at d = 512: per-coordinate variance 0.5002 (exact: 0.5)
+  ||midpoint|| 15.99 vs sqrt(d/2) = 16.00; shell 22.63 +- 0.703 -> 9.4 shell standard deviations inside
+  P(a real sample is that short) = P(chi2_512 <= 256) = 10^-22.8
+  log p(midpoint) - log p(endpoints): +128.1 nats on average (d/4 = 128)
+
+== cell 4: The exact 2-D slice
+angle between the endpoints: 88.0 deg | largest coordinate off the plane: 1.8e-15
+||z(t)|| along LERP:  min 16.40 = 0.725 sqrt(d)
+||z(t)|| along SLERP: from 21.97 to 23.71
+SLERP vs cos/sin form: largest gap 0.40 (1.8% of the radius; exactly 0 at 90 deg)
+per-coordinate variance at t = 0.3: cos/sin 1.0009 | LERP 0.5806
+per-coordinate variance at t = 0.5: cos/sin 1.0003 | LERP 0.5002
+
+== cell 5: What the decoder does with a short vector
+active units: 15 of 64; the other 49 have Var(mu) < 0.01 and mean sigma 1.00
+||mu|| 3.56 | ||z ~ q(z|x)|| 8.03 | prior shell sqrt(d) = 8.00 | active part of mu: 3.55
+  radius  0.00 (0.00 sqrt(d)): contrast 0.263, judge confidence 0.684
+  radius  4.00 (0.50 sqrt(d)): contrast 0.255, judge confidence 0.659
+  radius  6.00 (0.75 sqrt(d)): contrast 0.256, judge confidence 0.717
+  radius  8.00 (1.00 sqrt(d)): contrast 0.259, judge confidence 0.751
+  radius 12.00 (1.50 sqrt(d)): contrast 0.267, judge confidence 0.781
+prior samples:
+  endpoints  ||z||  7.98 | judge 0.748 | contrast 0.259
+  LERP mid   ||z||  5.62 | judge 0.699 | contrast 0.255
+  SLERP mid  ||z||  7.99 | judge 0.740 | contrast 0.259
+encoded digits (mu):
+  endpoints  ||z||  3.55 | judge 0.912 | contrast 0.274
+  LERP mid   ||z||  2.50 | judge 0.727 | contrast 0.255
+  SLERP mid  ||z||  3.59 | judge 0.782 | contrast 0.261
+
+== cell 6: Blob World: a decoder that uses a few dimensions
+Blob World VAE(d = 16): 4 active units; Var(mu_j) by dimension: [1.11  1.067 1.042 0.797] ... smallest 2.2e-04
+300 prior pairs, d^2 to the nearest real blob image: endpoints 2.075 | midpoint LERP 2.746, SLERP 2.073 (Part 2's pixel ghost: 6.283)
+in the active dims: ||z|| endpoints 1.81, LERP midpoint 1.32 -- inside a 4-D Gaussian's bulk, not a hollow core
+one SLERP path, 40 equal steps in t: blob moves 0.08 to 0.61 pixels per step (std / mean = 0.40; 0 would be constant speed)
+
+== cell 7: Where every dimension counts: SD-Turbo noise (optional, precomputed)
+SD noise latent: d = 16,384 | shell sqrt(d) = 128.0 | LERP midpoint sqrt(d/2) = 90.5
+LERP  ||z||      127.7  108.5   95.3   90.5   95.6  109.2  128.5
+      roughness  0.025  0.022  0.091  0.115  0.093  0.019  0.019
+SLERP ||z||      127.7  127.8  127.9  128.1  128.3  128.5  128.5
+      roughness  0.025  0.025  0.025  0.025  0.021  0.020  0.019
+
+== cell 8: Bonus: GPT-2 resets to the shell
+24 tokens, 13 LayerNorms | sqrt(d_model) = 27.7128
+residual-stream norm, median over tokens 2..: block 0 5.0 -> final 408.5 | first token: 10.5 -> 368.9
+after normalising, before the gain: min 27.7076, max 27.7128 over every token and layer
+after the gain and bias: norms range from 2.0 to 324.4
+RMSNorm check on a random vector: ||x / RMS(x)|| = 27.7128

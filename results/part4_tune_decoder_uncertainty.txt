@@ -1,0 +1,18 @@
+numpy 2.3.3 | torch 2.13.0+cpu | torchvision 0.28.0+cpu
+MNIST subset: (10000, 784), pixels in [0, 1]
+judge: 92.8% held-out accuracy | Part 4 helpers ready: pullback_metric, geodesic, path_length, tissot
+64 1.0 nll -3066.3 sigma on codes 0.016576269641518593 resid rms 0.02293255925178528 sigma along line [0.019 0.02  0.017 0.019 0.027 0.034 0.031 0.023 0.025 0.059 0.031 0.042
+ 0.038 0.021 0.017 0.017 0.016]
+    straight E 369.2 mu-length 24.14 ghost frames 33 maxd2 9.09
+    top E 379.4 mu-length 27.19 ghost frames 0 maxd2 0.54
+    bottom E 389.9 mu-length 27.62 ghost frames 0 maxd2 0.63
+256 1.0 nll -3177.5 sigma on codes 0.015790287405252457 resid rms 0.02293255925178528 sigma along line [0.021 0.023 0.017 0.017 0.044 0.09  0.068 0.03  0.02  0.773 0.263 0.557
+ 0.225 0.028 0.013 0.016 0.018]
+    straight E 5137.1 mu-length 40.4 ghost frames 0 maxd2 1.42
+    top E 418.4 mu-length 27.78 ghost frames 0 maxd2 0.47
+    bottom E 432.2 mu-length 28.21 ghost frames 0 maxd2 0.57
+256 1.5 nll -3163.2 sigma on codes 0.015444531105458736 resid rms 0.02293255925178528 sigma along line [0.017 0.016 0.014 0.018 0.03  0.042 0.033 0.024 0.021 0.124 0.051 0.089
+ 0.058 0.021 0.014 0.014 0.017]
+    straight E 494.9 mu-length 27.9 ghost frames 10 maxd2 7.06
+    top E 386.2 mu-length 27.19 ghost frames 0 maxd2 0.55
+    bottom E 404.3 mu-length 27.64 ghost frames 0 maxd2 0.62

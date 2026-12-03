@@ -1,0 +1,66 @@
+== cell 1: Setup: Part 3's setup cell verbatim, plus pullback_metric, geodesic, path_length, tissot
+numpy 2.3.3 | torch 2.13.0+cpu | torchvision 0.28.0+cpu
+MNIST subset: (10000, 784), pixels in [0, 1]
+judge: 92.8% held-out accuracy | Part 4 helpers ready: pullback_metric, geodesic, path_length, tissot
+
+== cell 2: The renderer's true ruler
+s = 1.5: J^T J at the centre = [[1.5708, 0.0000], [0.0000, 1.5708]]   (pi/2 = 1.5708)
+s = 2.0: J^T J at the centre = [[1.5708, 0.0000], [0.0000, 1.5708]]   (pi/2 = 1.5708)
+s = 3.0: J^T J at the centre = [[1.5708, 0.0000], [0.0000, 1.5708]]   (pi/2 = 1.5708)
+sqrt(det G) over the training square [4, 24]^2: 1.4855 to 1.5708 (pi/2 = 1.5708); at a corner of the image: 0.164
+delta | slide length (on M) | sqrt(pi/2) delta | cross-fade length ||I_a - I_b||
+  1.0 |                1.25 |             1.25 | 1.23
+  4.0 |                5.01 |             5.01 | 3.99
+  8.0 |               10.03 |            10.03 | 4.97
+ 16.0 |               20.05 |            20.05 | 5.01
+
+== cell 3: The decoder's ruler
+AE(d=2) on Blob World: recon MSE 0.00039 (Parts 1 and 2: 0.00039)
+learned sqrt(det G) over the codes: 5th-95th percentile 0.208 to 1.604 (ratio 7.7x)
+G_learned vs (pi/2) J_h^T J_h on 1000 interior codes: median relative error 11.5%, 90th percentile 21.9%
+  sqrt(det G): learned / predicted = 0.911 (median; 5th-95th percentile 0.813-1.061) | correlation of the logs 0.996
+
+== cell 4: Geodesics as rubber bands
+Part 2's pair: blob (6.0, 6.0) -> (22.0, 22.0), delta = 22.6 px | true slide length sqrt(pi/2) delta = 28.36 | energy 553 -> 348
+  LERP    : data-space length 26.42 | L^2/2E 0.631 | blob steps 0.13-1.17 px, std/mean 0.78 | strays 0.98 px off the straight line
+  geodesic: data-space length 26.38 | L^2/2E 1.000 | blob steps 0.32-0.39 px, std/mean 0.04 | strays 0.11 px off the straight line
+off-axis pair: blob (5.0, 6.0) -> (23.0, 12.0), delta = 19.0 px | true slide length sqrt(pi/2) delta = 23.78 | energy 339 -> 255
+  LERP    : data-space length 24.10 | L^2/2E 0.857 | blob steps 0.14-0.57 px, std/mean 0.41 | strays 2.63 px off the straight line
+  geodesic: data-space length 22.60 | L^2/2E 1.000 | blob steps 0.28-0.33 px, std/mean 0.04 | strays 0.55 px off the straight line
+
+== cell 5: Part 3's cliffhanger, solved
+Part 3's VAE(d = 16): 4 active units (Part 3: 4)
+Part 3's SLERP, Part 3's estimator: blob steps 0.08-0.61 px, std/mean 0.40  (Part 3: 0.08-0.61, 0.40)
+  what it was walking between: start peak 0.21, d^2 to M 8.42 (the pixel ghost: 6.28) | end peak 0.46 | blob x goes 11.4 -> 23.8 -> 21.5 (overshoot)
+  SLERP    in Part 3's VAE: data-space length 2.01 | faintest frame peak 0.21 | blob steps 0.01-0.92 px, std/mean 0.87
+  geodesic in Part 3's VAE: data-space length 1.58 | faintest frame peak 0.18 | blob steps 0.01-1.02 px, std/mean 0.93
+  LERP     in Part 1's AE: data-space length 12.41 (sqrt(pi/2) x 10.1 px = 12.67) | faintest frame peak 0.82 | blob steps 0.16-0.35 px, std/mean 0.20
+  geodesic in Part 1's AE: data-space length 12.26 (sqrt(pi/2) x 10.1 px = 12.67) | faintest frame peak 0.84 | blob steps 0.23-0.28 px, std/mean 0.05
+
+== cell 6: Holes become mountains
+AE(d=2) on Holey Blob World: recon MSE 0.00053 (Part 2: 0.00053)
+fitted sigma: 0.0157 per pixel on the codes (residual RMS 0.0229) | up to 0.775 where the straight line crosses the latent hole
+geodesic, deterministic: final energy straight 280.3, over the top 366.6, under the bottom 378.7 -> keep 'straight'
+geodesic, with uncertainty: final energy straight 2908.5, over the top 406.3, under the bottom 425.0 -> keep 'over the top'
+LERP                       : length 25.08 | brightest pixel in the hole  0/49 | frames with 2+ blobs 10/49 | max d^2 to M 6.232
+geodesic, deterministic    : length 23.67 | brightest pixel in the hole  0/49 | frames with 2+ blobs 32/49 | max d^2 to M 9.848
+geodesic, with uncertainty : length 27.49 | brightest pixel in the hole  0/49 | frames with 2+ blobs  0/49 | max d^2 to M 0.474
+for reference: shortest slide around the hole on M = sqrt(pi/2) x 19.2 px = 24.12 | cross-fade 5.01
+
+== cell 7: MNIST: do geodesics matter on real data?
+Part 2's VAE reproduced: recon MSE 0.0385 (0.0385) | centre spread 1.818 (1.818) | mean sigma 0.0645 (0.0645) | mean KL 6.291 (6.291)
+magnification on the codes: 5th-95th percentile 20 to 114
+LERP length / geodesic length over 20 pairs: median 1.012, range 1.000 to 1.169; 4 pairs above 1.1
+judge confidence on the in-between frames: LERP 0.810 | geodesic 0.795 (real digits 0.910)
+
+== cell 8: Flow matching trains the straight line
+Euler steps | sliced W2 to real moons: 1-rectified, 2-rectified (reflow)
+          1 | 0.907  0.054
+          2 | 0.445  0.052
+          4 | 0.213  0.051
+          8 | 0.106  0.051
+         16 | 0.066  0.051
+        100 | 0.051  0.051
+Euler steps to get within 1.5x of the 100-step result (0.076): 1-rectified 16, 2-rectified 1
+straightness S (0 = perfectly straight): 1-rectified 0.8909, 2-rectified 0.0009
+two noise seeds, d = 16,384: ||seed|| 128.1, 127.6 | LERP midpoint 90.4 | SLERP midpoint 127.8 (Part 3)

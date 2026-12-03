@@ -1,0 +1,8 @@
+elu e60 s1         mse 0.00044  125s
+elu e60 s2         mse 0.00042  140s
+elu e60 s3         mse 0.00042  43s
+elu e60 s4         mse 0.00056  25s
+clock elu d=1 s0: max/median speed 65.1 mse 0.00593
+clock elu d=2 s0: max/median speed 1.7 mse 0.00031
+clock elu d=2 s1: max/median speed 1.7 mse 0.00034
+clock elu d=2 s2: max/median speed 1.8 mse 0.00032

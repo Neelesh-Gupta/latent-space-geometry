@@ -1,0 +1,61 @@
+== cell 1: Setup: pinned installs, seeds, Blob World and Holey Blob World, MNIST, Part 1's AE verbatim, VAE with switches
+numpy 2.3.3 | torch 2.13.0+cpu | torchvision 0.28.0+cpu
+MNIST subset: (10000, 784), pixels in [0, 1]
+
+== cell 2: Ghost vs hybrid on Blob World
+AE(d=2) on Blob World: recon MSE 0.00039
+ghost  (pixel average): peak at t=0.5 = 0.500 | d^2 to nearest real image = 6.283 (pi s^2 / 2 = 6.283)
+hybrid (latent average): peak at t=0.5 = 0.825 | max d^2 along the path = 0.594
+hybrid blob centre: t=0 [7.6  7.43], t=0.5 [13.71 14.81], t=1 [20.45 20.45]
+hybrid blob speed (pixels per unit t): min 4.8, max 70.0, straight-line constant speed would be 22.6
+
+== cell 3: MNIST AE(d=2): crossing the void + hole maps
+AE(d=2) on MNIST: recon MSE 0.0376 | code cloud RMS radius 7.67
+hole threshold tau = 0.114 RMS radii (99% of codes have a neighbour closer than this)
+latent bounding box farther than tau from every code: 69%
+random walks between different digits that cross a gap wider than tau: 4% of 500
+walk 1: digit 0 -> digit 7 | frames past tau 0/10 | widest gap 0.5 tau
+walk 2: digit 2 -> digit 7 | frames past tau 6/10 | widest gap 1.6 tau
+
+== cell 4: Holey Blob World
+AE(d=2) on Holey Blob World: 5000 images, no centre within 5 px of (14, 14); recon MSE 0.00053
+brightest pixel inside the hole (r < 5) in 0 of 101 frames
+frames showing two blobs at once: 21 of 101, from t=0.53 to t=0.73
+frame farthest from the manifold: t=0.55, peak 0.552, 3 blobs
+  d^2 to nearest real Blob World image: 7.339 (the pixel ghost's midpoint: pi s^2 / 2 = 6.283)
+  d^2 to nearest training image       : 7.334
+
+== cell 5: Noise alone, KL alone, both
+judge: 92.8% accuracy on 2,000 held-out real digits
+model      recon MSE centre spread mean sigma spacing/radius judge confidence on prior samples digits covered
+AE            0.0376         7.672          -              -                              0.77           7/10
+noise only    0.0358        18.018     0.0062          755.1                              0.91           4/10
+KL only       0.0388         1.124     1.0002              -                              0.81          10/10
+VAE           0.0385         1.818     0.0645           18.3                              0.80          10/10
+real digits                                                                                0.91          10/10
+centre spread during training, noise only: ep10 10.268, ep20 13.329, ep30 15.900, ep40 16.308, ep50 17.505, ep60 18.019
+centre spread during training, KL only   : ep10 1.269, ep20 1.182, ep30 1.138, ep40 1.164, ep50 1.137, ep60 1.125
+centre spread during training, VAE       : ep10 1.824, ep20 1.790, ep30 1.768, ep40 1.823, ep50 1.779, ep60 1.818
+
+== cell 6: The same walks, VAE
+same images as before: walk 1 = digit 0 -> 7, walk 2 = digit 2 -> 7
+        tau walk 1 past tau walk 2 past tau random walks past tau box past tau median cycle error
+AE    0.114            0/10            6/10                    4%          69%              0.262
+VAE   0.066            0/10            0/10                    9%          53%              0.113
+The VAE's decoder was trained on balls, not points, so its real holes are outside every 2-sigma ball:
+  random-walk points outside every ball: 0.5% | walk 2 frames outside every ball: 0/10
+
+== cell 7: The beta dial is a noise dial
+sigma_x KL weight vs SSE (2 sigma_x^2) mean KL (nats) recon MSE mean sigma
+   0.05                         0.0050          33.21    0.0378      0.021
+   0.20                         0.0800           8.96    0.0393      0.041
+   0.50                         0.5000           5.39    0.0409      0.085
+   1.00                         2.0000           3.22    0.0433      0.213
+reference: the plain AE (no KL at all) reaches recon MSE 0.0376
+
+== cell 8: Holes that survive: ELBO surgery
+mean KL(q(z|x) || p(z))   = 6.291 nats   (closed form)
+I_q(x; z)                 = 5.863 nats   (Monte Carlo; bounded by log N = 9.210)
+KL(q(z) || p(z))          = 0.427 nats   (grid integral; q integrates to 1.0000)
+I_q + KL(q || p)          = 6.290 nats   vs mean KL 6.291
+prior mass where q(z) < p(z)/10: 3.7%

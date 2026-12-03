@@ -1,0 +1,35 @@
+numpy 2.3.3 | torch 2.13.0+cpu | torchvision 0.28.0+cpu
+MNIST subset: (10000, 784), pixels in [0, 1]
+judge: 92.8% held-out accuracy | Part 4 helpers ready: pullback_metric, geodesic, path_length, tissot
+AE(d=2) on Blob World: recon MSE 0.00039 (Parts 1 and 2: 0.00039)
+learned sqrt(det G) over the codes: 5th-95th percentile 0.208 to 1.604 (ratio 7.7x)
+G_learned vs (pi/2) J_h^T J_h on 1000 interior codes: median relative error 11.5%, 90th percentile 21.9%
+  sqrt(det G): learned / predicted = 0.911 (median; 5th-95th percentile 0.813-1.061) | correlation of the logs 0.996
+Part 2's pair: blob (6.0, 6.0) -> (22.0, 22.0), delta = 22.6 px | true slide length sqrt(pi/2) delta = 28.36 | energy 553 -> 348
+  LERP    : data-space length 26.42 | L^2/2E 0.631 | blob steps 0.13-1.17 px, std/mean 0.78 | strays 0.98 px off the straight line
+  geodesic: data-space length 26.38 | L^2/2E 1.000 | blob steps 0.32-0.39 px, std/mean 0.04 | strays 0.11 px off the straight line
+off-axis pair: blob (5.0, 6.0) -> (23.0, 12.0), delta = 19.0 px | true slide length sqrt(pi/2) delta = 23.78 | energy 339 -> 255
+  LERP    : data-space length 24.10 | L^2/2E 0.857 | blob steps 0.14-0.57 px, std/mean 0.41 | strays 2.63 px off the straight line
+  geodesic: data-space length 22.60 | L^2/2E 1.000 | blob steps 0.28-0.33 px, std/mean 0.04 | strays 0.55 px off the straight line
+Part 3's VAE(d = 16): 4 active units (Part 3: 4)
+Part 3's SLERP, Part 3's estimator: blob steps 0.08-0.61 px, std/mean 0.40  (Part 3: 0.08-0.61, 0.40)
+  what it was walking between: start peak 0.21, d^2 to M 8.42 (the pixel ghost: 6.28) | end peak 0.46 | blob x goes 11.4 -> 23.8 -> 21.5 (overshoot)
+  SLERP    in Part 3's VAE: data-space length 2.01 | faintest frame peak 0.21 | blob steps 0.01-0.92 px, std/mean 0.87
+  geodesic in Part 3's VAE: data-space length 1.58 | faintest frame peak 0.18 | blob steps 0.01-1.02 px, std/mean 0.93
+  LERP     in Part 1's AE: data-space length 12.41 (sqrt(pi/2) x 10.1 px = 12.67) | faintest frame peak 0.82 | blob steps 0.16-0.35 px, std/mean 0.20
+  geodesic in Part 1's AE: data-space length 12.26 (sqrt(pi/2) x 10.1 px = 12.67) | faintest frame peak 0.84 | blob steps 0.23-0.28 px, std/mean 0.05
+SLERP frame 0 peaks (value, x, y): [(0.21, 6, 5), (0.16, 21, 8)]
+SLERP frame 10 peaks (value, x, y): [(0.24, 23, 7), (0.19, 5, 5)]
+SLERP frame 20 peaks (value, x, y): [(0.36, 24, 6), (0.11, 5, 5)]
+SLERP frame 30 peaks (value, x, y): [(0.48, 24, 5)]
+SLERP frame 40 peaks (value, x, y): [(0.46, 24, 5), (0.21, 4, 17)]
+SLERP frames with 2+ peaks above 40% of the frame's own peak: 19 of 41
+geodesic frame 0 peaks (value, x, y): [(0.21, 6, 5), (0.16, 21, 8)]
+geodesic frame 10 peaks (value, x, y): [(0.19, 22, 7), (0.15, 5, 5)]
+geodesic frame 20 peaks (value, x, y): [(0.24, 23, 7), (0.08, 5, 5), (0.07, 4, 16)]
+geodesic frame 30 peaks (value, x, y): [(0.34, 24, 5), (0.14, 4, 17)]
+geodesic frame 40 peaks (value, x, y): [(0.46, 24, 5), (0.21, 4, 17)]
+geodesic frames with 2+ peaks above 40% of the frame's own peak: 29 of 41
+sharp AE geodesic frames with 2+ peaks: 0 of 41
+off-axis band, latent points: [(np.float32(-14.2), np.float32(-16.0)), (np.float32(-8.8), np.float32(-8.6)), (np.float32(-5.4), np.float32(-4.0)), (np.float32(-3.7), np.float32(-1.6)), (np.float32(-2.7), np.float32(0.1)), (np.float32(-2.2), np.float32(1.6)), (np.float32(-2.0), np.float32(3.4)), (np.float32(-1.9), np.float32(6.6)), (np.float32(-1.7), np.float32(12.3))]
+max sqrt(det G) along LERP / geodesic: [0.88, 2.56]
