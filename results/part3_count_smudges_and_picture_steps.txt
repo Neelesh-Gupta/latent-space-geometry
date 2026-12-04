@@ -1,0 +1,20 @@
+numpy 2.3.3 | torch 2.13.0+cpu | torchvision 0.28.0+cpu
+MNIST subset: (10000, 784), pixels in [0, 1]
+judge: 92.8% held-out accuracy, mean confidence on real digits 0.910
+Blob World VAE(d = 16): 4 active units; Var(mu_j) by dimension: [1.11  1.067 1.042 0.797] ... smallest 2.2e-04
+300 prior pairs, d^2 to the nearest real blob image: endpoints 2.075 | midpoint LERP 2.746, SLERP 2.073 (Part 2's pixel ghost: 6.283)
+in the active dims: ||z|| endpoints 1.81, LERP midpoint 1.32 -- inside a 4-D Gaussian's bulk, not a hollow core
+one SLERP path, 40 equal steps in t: blob moves 0.08 to 0.61 pixels per step (std / mean = 0.40; 0 would be constant speed)
+== the SLERP walk from cell 6 (za[0] -> zb[0], 41 frames)
+frames with 2+ spots: 19 of 41 | per frame: 22222222222222222211111111111111111111112
+frame  0: spots (value, x, y) [(0.21, 6, 5), (0.16, 21, 8)] | peak 0.21 | d^2 8.42
+frame 10: spots (value, x, y) [(0.24, 23, 7), (0.19, 5, 5)] | peak 0.24 | d^2 7.62
+frame 20: spots (value, x, y) [(0.36, 24, 6), (0.11, 5, 5)] | peak 0.36 | d^2 5.43
+frame 30: spots (value, x, y) [(0.48, 24, 5)] | peak 0.48 | d^2 4.01
+frame 40: spots (value, x, y) [(0.46, 24, 5), (0.21, 4, 17)] | peak 0.46 | d^2 4.73
+whole-picture change per step (pixel distance): 0.0339 to 0.0886, largest / smallest 2.61, std/mean 0.21
+== all 300 SLERP walks
+largest / smallest picture change: median 2.81 (5th-95th percentile 1.49-8.51) | std/mean median 0.31
+== the 600 random endpoints, and 600 real blobs for comparison
+random endpoints with 2+ spots: 90 of 600 | median peak 0.67
+real blobs (encoded, then decoded) with 2+ spots: 0 of 600 | median peak 0.82

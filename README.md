@@ -317,7 +317,7 @@ Repeats the test on Blob World and tracks where the blob is.
 
 *Measured data. First: how much each code number is used; teal is used and grey is switched off. Second: distance to the nearest real blob image along LERP (orange) and SLERP (blue). Last two: the average position of the light in each frame of one SLERP walk, and how far it moves per step.*
 
-**Result:** 4 of 16 code numbers are used. The midpoint's d² is 2.746 for LERP and 2.073 for SLERP. The tracked position moves 0.08 to 0.61 pixels per step. Part 4, cell 5 shows that this walk starts from a picture with two dim smudges, so this position is an average over both.
+**Result:** 4 of 16 code numbers are used. The midpoint's d² is 2.746 for LERP and 2.073 for SLERP. The tracked position moves 0.08 to 0.61 pixels per step, but this is not the speed of one blob. The walk starts from a picture with two dim smudges, and 19 of its 41 frames show a second smudge, so the position is an average over both. Measured as the change in the whole picture, the biggest step is 2.61 times the smallest on this walk, and the median over all 300 walks is 2.81. Of 600 random starting points, 90 decode to two or more spots; none of 600 real blobs do. See `results/part3_count_smudges_and_picture_steps.txt`.
 
 ### Part 3, cell 7: Stable Diffusion's noise (optional)
 
@@ -470,6 +470,7 @@ These scripts are not needed for the main results. Each one ran in full from thi
 | `checks/part1_measure_clock_hand_tear.py` | Where exactly Part 1's one-number code tears, and a few small calculations |
 | `checks/part1_try_autoencoder_seeds_and_clock_ring.py` | Part 1's autoencoder with other random seeds, and the clock hand with one and two code numbers |
 | `checks/part2_try_long_training_and_more_pixel_noise.py` | Part 2's empty-gap rate, the KL-only model and the VAE trained for 200 rounds, and two more noise settings |
+| `checks/part3_count_smudges_and_picture_steps.py` | How many smudges Part 3's walk shows, how unevenly the whole picture changes per step, and how often random codes decode to two spots |
 | `checks/part4_compare_blob_position_and_pairs.py` | Two ways to locate a blob, and the shortest path for six pairs of blobs |
 | `checks/part4_inspect_part3_walk_and_holey_codes.py` | What Part 3's walk really shows, and how far Part 2's walk strays from the training codes |
 | `checks/part4_count_blobs_in_part3_walk.py` | How many blobs each frame of Part 3's walk shows |
